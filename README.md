@@ -1,5 +1,7 @@
 # Anti Anthropic
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 Return HTTP 403 and a notice page to Claude and Anthropic crawlers, in the style of Anthropic's own account suspension emails.
 
 Matched requests receive [page/block.html](page/block.html):
@@ -102,3 +104,7 @@ Remove the include or the copied configuration, then run:
 sudo nginx -t
 sudo nginx -s reload
 ```
+
+## License
+
+This repository is licensed under [MITNC-1.0](LICENSE).
