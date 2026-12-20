@@ -49,9 +49,9 @@ local ANTHROPIC = {
     "2607:6bc0::/48",
     "2607:6bc0:11::/48",
 }
-local UA_TOKENS = { "claudeb" .. "ot", "claude-web", "claude-user", "claude-searchbot", "anthropic-ai" }
+local UA_TOKENS = { "claudeb" .. "ot", "claude-web", "claude-user", "claude-searchbot", "anthropic-ai", "claude-agent" }
 
-local ROBOTS_ADD = "\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: Claude-Web\nDisallow: /\n\nUser-agent: Claude-User\nDisallow: /\n\nUser-agent: Claude-SearchBot\nDisallow: /\n\nUser-agent: anthropic-ai\nDisallow: /\n"
+local ROBOTS_ADD = "\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: Claude-Web\nDisallow: /\n\nUser-agent: Claude-User\nDisallow: /\n\nUser-agent: Claude-SearchBot\nDisallow: /\n\nUser-agent: anthropic-ai\nDisallow: /\n\nUser-agent: Claude-Agent\nDisallow: /\n"
 
 local function parse_ipv4(s)
     local a, b, c, d = s:match("^(%d+)%.(%d+)%.(%d+)%.(%d+)$")

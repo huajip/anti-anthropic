@@ -15,6 +15,7 @@ The page matches requests whose `User-Agent` contains any of these names:
 - `Claude-User`
 - `Claude-SearchBot`
 - `anthropic-ai`
+- `Claude-Agent`
 
 It also matches requests from the Anthropic addresses in [data/ips.txt](data/ips.txt).
 
@@ -47,6 +48,9 @@ Disallow: /
 
 User-agent: anthropic-ai
 Disallow: /
+
+User-agent: Claude-Agent
+Disallow: /
 ```
 
 `robots.txt` only asks crawlers to comply. The nginx configuration below enforces the block.
@@ -72,7 +76,7 @@ This option needs nginx with the lua-nginx-module. OpenResty includes it.
    sudo nginx -s reload
    ```
 
-With this option, `/robots.txt` stays readable and gets the five Claude rules appended if they are not already present.
+With this option, `/robots.txt` stays readable and gets the six Claude rules appended if they are not already present.
 
 If the files are installed in another directory, change `DIR` at the top of `block_rewrite.lua` and the paths in `claude-block.conf`.
 
