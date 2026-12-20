@@ -49,7 +49,24 @@ local ANTHROPIC = {
     "2607:6bc0::/48",
     "2607:6bc0:11::/48",
 }
-local UA_TOKENS = { "claudeb" .. "ot", "claude-web", "claude-user", "claude-searchbot", "anthropic-ai", "claude-agent" }
+local BASE_UA_TOKENS = { "claudeb" .. "ot", "claude-web", "claude-user", "claude-searchbot", "anthropic-ai" }
+
+-- Claude-Agent switch, read from settings.lua next to this file.
+-- Defaults to true when settings.lua is missing or cannot be read.
+local function block_claude_agent_enabled()
+    local chunk = loadfile(DIR .. "settings.lua")
+    if not chunk then return true end
+    local ok, settings = pcall(chunk)
+    if ok and type(settings) == "table" and settings.block_claude_agent == false then
+        return false
+    end
+    return true
+end
+local BLOCK_CLAUDE_AGENT = block_claude_agent_enabled()
+
+local UA_TOKENS = {}
+for _, tok in ipairs(BASE_UA_TOKENS) do UA_TOKENS[#UA_TOKENS + 1] = tok end
+if BLOCK_CLAUDE_AGENT then UA_TOKENS[#UA_TOKENS + 1] = "claude-agent" end
 
 local ROBOTS_ADD = "\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: Claude-Web\nDisallow: /\n\nUser-agent: Claude-User\nDisallow: /\n\nUser-agent: Claude-SearchBot\nDisallow: /\n\nUser-agent: anthropic-ai\nDisallow: /\n\nUser-agent: Claude-Agent\nDisallow: /\n"
 
@@ -209,6 +226,19 @@ if not hit then
     if client and in_any(client, AN_NETS) then hit = true end
     -- also check the immediate peer (covers the case where remote_addr was rewritten)
     if not hit and peer and in_any(peer, AN_NETS) then hit = true end
+end
+
+-- When Claude-Agent is allowed, let it through even if its address is in the
+-- Anthropic address list, unless the User-Agent also names another blocked agent.
+if hit and not BLOCK_CLAUDE_AGENT and ua then
+    local l = ua:lower()
+    if l:find("claude-agent", 1, true) then
+        local other = false
+        for _, tok in ipairs(BASE_UA_TOKENS) do
+            if l:find(tok, 1, true) then other = true; break end
+        end
+        if not other then hit = false end
+    end
 end
 
 if hit then

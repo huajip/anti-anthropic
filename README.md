@@ -15,7 +15,7 @@ The page matches requests whose `User-Agent` contains any of these names:
 - `Claude-User`
 - `Claude-SearchBot`
 - `anthropic-ai`
-- `Claude-Agent`
+- `Claude-Agent` (can be allowed with the [Claude-Agent switch](#claude-agent-switch))
 
 It also matches requests from the Anthropic addresses in [data/ips.txt](data/ips.txt).
 
@@ -63,7 +63,7 @@ This option needs nginx with the lua-nginx-module. OpenResty includes it.
 
    ```sh
    sudo mkdir -p /etc/nginx/claude-block
-   sudo cp page/block.html nginx/block_rewrite.lua nginx/block_header.lua nginx/block_body.lua /etc/nginx/claude-block/
+   sudo cp page/block.html nginx/block_rewrite.lua nginx/block_header.lua nginx/block_body.lua nginx/settings.lua /etc/nginx/claude-block/
    sudo cp nginx/claude-block.conf /etc/nginx/conf.d/claude-block.conf
    ```
 
@@ -78,11 +78,43 @@ This option needs nginx with the lua-nginx-module. OpenResty includes it.
 
 With this option, `/robots.txt` stays readable and gets the six Claude rules appended if they are not already present.
 
-If the files are installed in another directory, change `DIR` at the top of `block_rewrite.lua` and the paths in `claude-block.conf`.
+If the files are installed in another directory, change `DIR` at the top of `block_rewrite.lua` and `block_body.lua`, and the paths in `claude-block.conf`.
 
 ## nginx without Lua
 
 [nginx/plain-nginx.conf](nginx/plain-nginx.conf) uses nginx's built-in `map` and `geo` directives and `error_page 403`. Follow the comments in that file. Add the rules from [robots.txt](robots.txt) to your own `robots.txt`, and keep `/robots.txt` readable by the crawlers.
+
+## Claude-Agent switch
+
+`Claude-Agent` is the User-Agent that Anthropic's hosted browser uses when it opens a site for a user. It is blocked by default. You can choose not to block it when you deploy. The other Claude user agents stay blocked either way.
+
+For nginx with Lua, edit [nginx/settings.lua](nginx/settings.lua):
+
+```lua
+return {
+    block_claude_agent = true,
+}
+```
+
+Set `block_claude_agent` to `false` to allow `Claude-Agent`. When it is `false`, requests with `Claude-Agent` in the User-Agent are allowed even if they come from an address in the Anthropic address list, and `/robots.txt` does not get the `Claude-Agent` rule. If `settings.lua` is missing, `Claude-Agent` is blocked. Reload nginx after changing the file.
+
+For nginx without Lua, edit the Claude-Agent switch in [nginx/plain-nginx.conf](nginx/plain-nginx.conf):
+
+```nginx
+map $http_user_agent $claude_agent_allow {
+    default 0;
+    "~*Claude-Agent" 0;
+}
+```
+
+Change `"~*Claude-Agent" 0;` to `"~*Claude-Agent" 1;` to allow `Claude-Agent`.
+
+If you allow `Claude-Agent` and you copy [robots.txt](robots.txt) into your site's `robots.txt` by hand, leave out these two lines:
+
+```
+User-agent: Claude-Agent
+Disallow: /
+```
 
 ## Behind Cloudflare
 
