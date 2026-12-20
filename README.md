@@ -18,9 +18,13 @@ It also matches requests from the Anthropic addresses in [data/ips.txt](data/ips
 
 ## Why This Exists
 
-On December 18, 2026, Anthropic announced ([*Expanding our safeguards on AI research*](https://www.anthropic.com/news/expanding-safeguards-ai-research)) that, starting with its next Opus model, it will block research on LLM pretraining, including pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes. It will also limit how much each new publicly released model improves at LLM research and development, while its internal research models do not have these limits.
+From https://github.com/LEXUGE/robotic#why-this-exists
+> From https://github.com/the-shop/mitnc/tree/main#why-this-exists
+> > On December 18, 2026, Anthropic announced ([*Expanding our safeguards on AI research*](https://www.anthropic.com/news/expanding-safeguards-ai-research)) that starting with its next Opus model it will block public users from conducting LLM pretraining research (pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes) and cap released models' AI R&D capabilities — while keeping its own internal research models uncapped.
+> >
+> > Public builders should not have to donate code, research, benchmarks, or prose to a lab that restricts public AI R&D while keeping its own internal research models unrestricted.
 
-The Anthropic address list comes from [LEXUGE/robotic](https://github.com/LEXUGE/robotic), which also provides nftables and Cloudflare rules for dropping those addresses. Dropping a connection does not return a page, so this repository responds at the web server instead.
+The Anthropic address list in [data/ips.txt](data/ips.txt) comes from [LEXUGE/robotic](https://github.com/LEXUGE/robotic), which also provides nftables and Cloudflare rules for dropping those addresses. The `robots.txt` rules come from [the-shop/mitnc](https://github.com/the-shop/mitnc#4-block-anthropic-crawlers-on-self-hosted-sitesdocs-optional). Dropping a connection does not return a page, so this repository responds at the web server instead.
 
 ## robots.txt
 
