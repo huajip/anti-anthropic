@@ -120,6 +120,8 @@ local SAIL = {
     "136.114.243.224/32",
     "136.115.198.245/32",
     "153.61.208.16/32",
+    "153.61.208.64/26",
+    "153.61.208.128/27",
     -- END sail-ips
 }
 local BASE_UA_TOKENS = { "claudeb" .. "ot", "claude-web", "claude-user", "claude-searchbot", "anthropic-ai" }
